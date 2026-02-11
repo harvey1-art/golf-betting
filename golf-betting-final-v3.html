@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golf Betting League 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0a3d1f 0%, #1a5c3e 50%, #2d8f4f 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 3px solid #e0e0e0;
+        }
+        
+        .header h1 {
+            font-size: 3.5em;
+            color: #0a3d1f;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.2em;
+        }
+        
+        .tournament-bar {
+            background: linear-gradient(135deg, #0a3d1f, #2d7a4f);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            color: white;
+            text-align: center;
+        }
+        
+        .tournament-bar h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        
+        .tournament-bar p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .status {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 15px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 18px 25px;
+            background: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+            color: #666;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        
+        .tab.active {
+            background: linear-gradient(135deg, #0a3d1f, #2d7a4f);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .setup-section {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #495057;
+            font-size: 18px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ced4da;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        
+        .btn {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #0a3d1f, #2d7a4f);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 700;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .btn:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(10,61,31,0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .share-link {
+            background: #e7f3ff;
+            border: 2px solid #0066cc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .share-link input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #0066cc;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .draft-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+        }
+        
+        .draft-sidebar {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            border: 3px solid #dee2e6;
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        
+        .draft-status {
+            background: linear-gradient(135deg, #0a3d1f, #2d7a4f);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .draft-status h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        
+        .draft-status .current-team {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        .draft-status .pick-info {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-top: 5px;
+        }
+        
+        .team-draft-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #dee2e6;
+        }
+        
+        .team-draft-card.active {
+            border-color: #ffd700;
+            background: #fffef0;
+            box-shadow: 0 0 20px rgba(255,215,0,0.4);
+        }
+        
+        .team-draft-card .team-name {
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .team-draft-card .picks-list div {
+            padding: 4px 0;
+            font-size: 13px;
+            color: #6c757d;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .golfers-pool {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            border: 3px solid #dee2e6;
+        }
+        
+        .golfers-pool h3 {
+            color: #0a3d1f;
+            font-size: 2em;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .draft-instructions {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .golfers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        
+        .golfer-card {
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
+            padding: 20px;
+            border-radius: 12px;
+            border: 3px solid #dee2e6;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .golfer-card:hover:not(.picked) {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            border-color: #0a3d1f;
+        }
+        
+        .golfer-card.picked {
+            background: #e9ecef;
+            border-color: #adb5bd;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+        
+        .golfer-card .rank {
+            font-size: 28px;
+            font-weight: 900;
+            color: #0a3d1f;
+            margin-bottom: 10px;
+        }
+        
+        .golfer-card .name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #212529;
+        }
+        
+        .golfer-card .picked-by {
+            font-size: 12px;
+            color: #6c757d;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+        
+        @media (max-width: 1400px) {
+            .draft-container {
+                grid-template-columns: 1fr;
+            }
+            .draft-sidebar {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⛳ Golf Betting League 🏆</h1>
+            <p>2026 Season • Real-Time Multiplayer</p>
+        </div>
+        
+        <div class="tournament-bar">
+            <h2 id="tournamentName">🌊 AT&T Pebble Beach Pro-Am</h2>
+            <p id="tournamentDate">February 12, 2026</p>
+            <div class="status" id="status">Ready</div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('setup')">📋 Setup</button>
+            <button class="tab" onclick="switchTab('draft')">🎯 Draft</button>
+            <button class="tab" onclick="switchTab('teams')">🏆 Teams</button>
+        </div>
+        
+        <div id="setup" class="tab-content active">
+            <div class="setup-section">
+                <div class="input-group">
+                    <label>Player 1 Name:</label>
+                    <input type="text" id="player1" placeholder="Your name" />
+                </div>
+                <div class="input-group">
+                    <label>Player 2 Name:</label>
+                    <input type="text" id="player2" placeholder="Friend's name" />
+                </div>
+                <button class="btn" onclick="createDraft()">Create Draft</button>
+                
+                <div id="shareSection" style="display: none;">
+                    <div class="share-link">
+                        <h3 style="color: #0066cc; margin-bottom: 10px;">📋 Share This Link</h3>
+                        <p style="margin-bottom: 10px;">Send this to your friend:</p>
+                        <input type="text" id="shareLink" readonly />
+                        <button class="btn" onclick="copyLink()" style="margin-top: 15px;">Copy Link</button>
+                    </div>
+                    <button class="btn" onclick="startDraft()">Start Draft</button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="draft" class="tab-content">
+            <div id="draftContent">
+                <p style="text-align: center; padding: 60px; color: #999;">Create a draft first</p>
+            </div>
+        </div>
+        
+        <div id="teams" class="tab-content">
+            <div id="teamsContent">
+                <p style="text-align: center; padding: 60px; color: #999;">No teams yet</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getDatabase, ref, set, onValue, update, get } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
+
+        // Public Firebase config for testing
+        const firebaseConfig = {
+            apiKey: "AIzaSyBXq7W8vKjKT5YvV5kK5TqN4jKQp5yN5yI",
+            authDomain: "golf-betting-public.firebaseapp.com",
+            databaseURL: "https://golf-betting-public-default-rtdb.firebaseio.com",
+            projectId: "golf-betting-public",
+            storageBucket: "golf-betting-public.appspot.com",
+            messagingSenderId: "987654321",
+            appId: "1:987654321:web:xyz789"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // World Rankings (Feb 11, 2026)
+        const worldRankings = [
+            "Scottie Scheffler", "Rory McIlroy", "Justin Rose", "Tommy Fleetwood", "Xander Schauffele",
+            "Russell Henley", "J.J. Spaun", "Robert MacIntyre", "Justin Thomas", "Ben Griffin",
+            "Harris English", "Collin Morikawa", "Viktor Hovland", "Keegan Bradley", "Sepp Straka",
+            "Ludvig Åberg", "Alex Noren", "Cameron Young", "Hideki Matsuyama", "Maverick McNealy",
+            "Matt Fitzpatrick", "Patrick Cantlay", "Aaron Rai", "Bryson DeChambeau", "Sam Burns",
+            "Shane Lowry", "Chris Gotterup", "Corey Conners", "Marco Penge", "Si Woo Kim",
+            "Andrew Novak", "Max Greyserman", "Brian Harman", "Kurt Kitayama", "Michael Brennan",
+            "Michael Kim", "Rasmus Højgaard", "Wyndham Clark", "Sungjae Im", "Sami Valimaki",
+            "Ryan Fox", "Min Woo Lee", "Akshay Bhatia", "Patrick Reed", "Billy Horschel",
+            "Taylor Pendrith", "John Keefer", "Sam Stevens", "Jason Day", "Nico Echavarria"
+        ];
+
+        const wildcardField = [
+            "Tiger Woods", "Phil Mickelson", "Amateur Champion", "Qualifier 1", "Qualifier 2",
+            "Sponsor Exempt 1", "Sponsor Exempt 2", "Past Champion", "Special Invite", "Monday Qualifier"
+        ];
+
+        let sessionId = null;
+        let draftData = null;
+
+        // Check for session in URL
+        window.onload = function() {
+            const params = new URLSearchParams(window.location.search);
+            sessionId = params.get('session');
+            
+            if (sessionId) {
+                document.getElementById('shareSection').style.display = 'block';
+                document.getElementById('shareLink').value = window.location.href;
+                listenToSession();
+            }
+        };
+
+        window.createDraft = function() {
+            const p1 = document.getElementById('player1').value.trim() || 'Player 1';
+            const p2 = document.getElementById('player2').value.trim() || 'Player 2';
+            
+            sessionId = 'draft_' + Date.now();
+            
+            const shareUrl = window.location.origin + window.location.pathname + '?session=' + sessionId;
+            
+            document.getElementById('shareLink').value = shareUrl;
+            document.getElementById('shareSection').style.display = 'block';
+            
+            const initialData = {
+                players: [
+                    { name: p1, picks: [] },
+                    { name: p2, picks: [] }
+                ],
+                currentPicker: 0,
+                currentPickNumber: 0,
+                started: false,
+                complete: false
+            };
+            
+            set(ref(db, `sessions/${sessionId}`), initialData);
+            
+            window.history.pushState({}, '', shareUrl);
+            
+            listenToSession();
+        };
+
+        window.copyLink = function() {
+            const link = document.getElementById('shareLink');
+            link.select();
+            document.execCommand('copy');
+            alert('Link copied! Share it with your friend.');
+        };
+
+        window.startDraft = function() {
+            update(ref(db, `sessions/${sessionId}`), { started: true });
+            switchTab('draft');
+        };
+
+        function listenToSession() {
+            const sessionRef = ref(db, `sessions/${sessionId}`);
+            onValue(sessionRef, (snapshot) => {
+                draftData = snapshot.val();
+                if (draftData) {
+                    renderDraft();
+                    renderTeams();
+                }
+            });
+        }
+
+        window.switchTab = function(tabName) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        };
+
+        function renderDraft() {
+            if (!draftData || !draftData.started) {
+                return;
+            }
+            
+            const content = document.getElementById('draftContent');
+            const players = draftData.players;
+            const currentPickerIndex = draftData.currentPicker;
+            const pickNumber = draftData.currentPickNumber;
+            const currentPlayer = players[currentPickerIndex];
+            
+            // Determine pool
+            let poolTitle, availableGolfers, poolType;
+            
+            if (pickNumber < 4) {
+                poolTitle = '🌟 Top 30 World Rankings';
+                availableGolfers = worldRankings.slice(0, 30);
+                poolType = 'top30';
+            } else if (pickNumber < 6) {
+                poolTitle = '🎯 Ranks 30-50';
+                availableGolfers = worldRankings.slice(30, 50);
+                poolType = 'mid';
+            } else {
+                poolTitle = '🃏 Wildcard';
+                availableGolfers = wildcardField;
+                poolType = 'wildcard';
+            }
+            
+            const pickedGolfers = players.flatMap(p => p.picks.map(pick => pick.name));
+            
+            let html = `<div class="draft-container">
+                <div class="draft-sidebar">
+                    <div class="draft-status">
+                        <h3>CURRENT PICK</h3>
+                        <div class="current-team">${currentPlayer.name}</div>
+                        <div class="pick-info">Pick ${pickNumber + 1} of 7</div>
+                    </div>
+            `;
+            
+            players.forEach((player, index) => {
+                const isActive = index === currentPickerIndex;
+                html += `
+                    <div class="team-draft-card ${isActive ? 'active' : ''}">
+                        <div class="team-name">${player.name}</div>
+                        <div class="picks-list">
+                `;
+                
+                if (player.picks && player.picks.length > 0) {
+                    player.picks.forEach((pick, i) => {
+                        html += `<div>${i + 1}. ${pick.name}</div>`;
+                    });
+                } else {
+                    html += '<div style="color: #adb5bd;">No picks yet</div>';
+                }
+                
+                html += '</div></div>';
+            });
+            
+            html += `</div><div class="golfers-pool">
+                <h3>${poolTitle}</h3>
+                <div class="draft-instructions">
+                    👆 Click to draft for <strong>${currentPlayer.name}</strong>
+                </div>
+                <div class="golfers-grid">
+            `;
+            
+            availableGolfers.forEach((golfer, index) => {
+                const isPicked = pickedGolfers.includes(golfer);
+                const pickedBy = players.find(p => p.picks && p.picks.some(pick => pick.name === golfer));
+                const rank = poolType === 'wildcard' ? '?' : (poolType === 'top30' ? index + 1 : index + 31);
+                
+                html += `
+                    <div class="golfer-card ${isPicked ? 'picked' : ''}" 
+                         ${!isPicked ? `onclick="selectGolfer('${golfer.replace(/'/g, "\\'")}', '${poolType}')"` : ''}>
+                        <div class="rank">#${rank}</div>
+                        <div class="name">${golfer}</div>
+                        ${isPicked ? `<div class="picked-by">✓ ${pickedBy.name}</div>` : ''}
+                    </div>
+                `;
+            });
+            
+            html += '</div></div></div>';
+            content.innerHTML = html;
+        }
+
+        window.selectGolfer = async function(golferName, poolType) {
+            if (!draftData) return;
+            
+            const currentPickerIndex = draftData.currentPicker;
+            const currentPlayer = draftData.players[currentPickerIndex];
+            const pickNumber = draftData.currentPickNumber;
+            
+            const categoryMap = {
+                'top30': 'Top 30',
+                'mid': '30-50',
+                'wildcard': 'Wildcard'
+            };
+            
+            currentPlayer.picks.push({
+                name: golferName,
+                category: categoryMap[poolType]
+            });
+            
+            let newPickNumber = pickNumber + 1;
+            let newPickerIndex = currentPickerIndex;
+            let complete = false;
+            
+            if (newPickNumber >= 7) {
+                newPickNumber = 0;
+                newPickerIndex = (currentPickerIndex + 1) % draftData.players.length;
+                
+                if (draftData.players.every(p => p.picks.length >= 7)) {
+                    complete = true;
+                }
+            }
+            
+            await update(ref(db, `sessions/${sessionId}`), {
+                players: draftData.players,
+                currentPicker: newPickerIndex,
+                currentPickNumber: newPickNumber,
+                complete: complete
+            });
+            
+            if (complete) {
+                alert('🎉 Draft Complete!');
+                switchTab('teams');
+            }
+        };
+
+        function renderTeams() {
+            if (!draftData || !draftData.players) return;
+            
+            const content = document.getElementById('teamsContent');
+            const players = draftData.players;
+            
+            let html = '<h2 style="margin-bottom: 30px; color: #0a3d1f; text-align: center;">Team Rosters</h2>';
+            
+            players.forEach(player => {
+                html += `
+                    <div style="background: #f8f9fa; padding: 25px; border-radius: 15px; margin-bottom: 20px; border: 3px solid #dee2e6;">
+                        <h3 style="color: #0a3d1f; margin-bottom: 15px; font-size: 1.8em;">${player.name}</h3>
+                        <div style="display: grid; gap: 10px;">
+                `;
+                
+                if (player.picks && player.picks.length > 0) {
+                    player.picks.forEach((pick, index) => {
+                        html += `
+                            <div style="background: white; padding: 12px; border-radius: 8px;">
+                                <strong>${index + 1}. ${pick.name}</strong>
+                                <span style="color: #6c757d; font-size: 13px; margin-left: 10px;">(${pick.category})</span>
+                            </div>
+                        `;
+                    });
+                } else {
+                    html += '<p style="color: #999;">No picks yet</p>';
+                }
+                
+                html += '</div></div>';
+            });
+            
+            content.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
