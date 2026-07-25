@@ -396,20 +396,38 @@
         </div>
     </div>
 
+    <!-- Deploy-time config; gitignored. See config.example.js -->
+    <script src="config.js"></script>
+
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
         import { getDatabase, ref, set, onValue, update, get } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js';
 
-        // Public Firebase config for testing
-        const firebaseConfig = {
-            apiKey: "AIzaSyBXq7W8vKjKT5YvV5kK5TqN4jKQp5yN5yI",
-            authDomain: "golf-betting-public.firebaseapp.com",
-            databaseURL: "https://golf-betting-public-default-rtdb.firebaseio.com",
-            projectId: "golf-betting-public",
-            storageBucket: "golf-betting-public.appspot.com",
-            messagingSenderId: "987654321",
-            appId: "1:987654321:web:xyz789"
-        };
+        /* ─────────────────────────────────────────────────────────────────
+           Firebase config is NOT stored in this repository.
+
+           It is supplied at deploy time by config.js, which is gitignored.
+           Copy config.example.js to config.js and fill in your project's
+           values. See SECURITY.md for what actually protects this app.
+
+           Note: a Firebase *web* config is not a secret — Google documents it
+           as safe to expose, and any browser can read it at runtime. Keeping it
+           out of git is hygiene (so a real key is never committed to this
+           public repo), NOT the security control. The control is Firebase
+           Security Rules plus API-key restrictions. Read SECURITY.md.
+           ───────────────────────────────────────────────────────────────── */
+        const firebaseConfig = window.GOLF_CONFIG;
+
+        if (!firebaseConfig || !firebaseConfig.apiKey) {
+            document.body.innerHTML =
+                '<div style="max-width:640px;margin:60px auto;padding:24px;font-family:system-ui;'
+              + 'background:#1c1c1e;color:#f2f2f7;border-radius:12px;line-height:1.6">'
+              + '<h2 style="margin-bottom:12px">Configuration missing</h2>'
+              + '<p>This app needs a Firebase config that is deliberately not committed to the repo.</p>'
+              + '<p style="margin-top:12px">Copy <code>config.example.js</code> to <code>config.js</code>, '
+              + 'fill in your project values, and reload.</p></div>';
+            throw new Error('Missing config.js — see config.example.js');
+        }
 
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
